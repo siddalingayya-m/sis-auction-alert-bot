@@ -3,7 +3,7 @@
 **A morning message that tells a search team where it is winning or losing the ad auction, before anyone opens Google Ads.**
 
 > Demo with made-up data. Every campaign, number and name here is invented.
-> **Live demo feed:** _link added after deploy_
+> **Live demo feed:** [sis-auction-alert-bot.vercel.app](https://sis-auction-alert-bot.vercel.app)
 
 ## The problem
 Paid search teams usually find auction problems late. A campaign hits its budget cap by noon, a competitor outbids you on your best keywords, or a campaign quietly under-spends. Someone spots it days later while digging through reports. By then the qualified leads are gone.
