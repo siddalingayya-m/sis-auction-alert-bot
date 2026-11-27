@@ -1,0 +1,7 @@
+campaign_id,campaign_name,platform,sub_channel,campaign_type,product,first_active_date,last_active_date,status_on_2026_10_31,adset_count,bid_strategy,target_cpa
+C01,Google_Brand_P1_C01,Google,Google Brand,Lead,P1,2024-11-01,2026-10-31,Active,3,Target impression share,
+C02,Google_Brand_P2_C02,Google,Google Brand,Lead,P2,2024-11-01,2026-10-31,Active,2,Target impression share,
+C05,Google_Generic_P1_C05,Google,Google Generic,Lead,P1,2025-02-05,2026-10-31,Active,4,Target CPA,1200
+C06,Google_Generic_P2_C06,Google,Google Generic,Lead,P2,2025-05-05,2026-10-31,Active,3,Target CPA,950
+C09,Google_Competitor_C09,Google,Google Competitor,Lead,All,2025-08-02,2026-10-31,Active,2,Maximise conversions,
+C11,Google_Generic_P1_C11,Google,Google Generic,Lead,P1,2025-10-03,2026-10-31,Active,2,Target CPA,1200

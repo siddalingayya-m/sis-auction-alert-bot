@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>SIS bot tests</title>
+<style>body{font:14px/1.5 system-ui,sans-serif;margin:24px}.ok{color:#137333}.bad{color:#b3261e}</style></head>
+<body>
+<h1>SIS & Auction Alert Bot — tests</h1>
+<div id="out"></div>
+<script src="../src/settings.js"></script>
+<script src="../src/bot.js"></script>
+<script src="../src/demo.js"></script>
+<script src="tests.js"></script>
+<script>
+  const r = window.SIS_TEST_RESULTS;
+  const out = document.getElementById('out');
+  out.innerHTML = `<p class="${r.failed ? 'bad' : 'ok'}"><b>${r.passed}/${r.total} passed</b></p>` +
+    r.failures.map(f => `<p class="bad">FAIL ${f.name}: got ${JSON.stringify(f.actual)}, expected ${JSON.stringify(f.expected)}</p>`).join('');
+</script>
+</body>
+</html>

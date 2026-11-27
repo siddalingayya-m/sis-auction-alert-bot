@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SIS & Auction Alert · demo feed</title>
+<meta name="description" content="A daily bot that shows where Search campaigns are winning or losing the ad auction. Demo with dummy data.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔭</text></svg>">
+<style>
+  :root {
+    --paper:#f6f4ef; --panel:#ffffff; --ink:#1f2430; --soft:#5b6170; --rule:#e3dfd6;
+    --accent:#1f5f8b; --accent-ink:#ffffff;
+    --red:#b8402b; --red-bg:#fbe9e5; --amber:#9a6412; --amber-bg:#fbf0dc; --green:#2b7448; --green-bg:#e4f3e9;
+    --bubble:#f1efe9; --shadow:0 1px 2px rgba(20,24,32,.06), 0 4px 16px rgba(20,24,32,.05);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --paper:#15171c; --panel:#1d2027; --ink:#e8e9ec; --soft:#a0a5b1; --rule:#2d313a;
+      --accent:#6fb2e0; --accent-ink:#0f1720;
+      --red:#f08a76; --red-bg:#3a201c; --amber:#e6b360; --amber-bg:#352a17; --green:#7fcf9c; --green-bg:#1b3124;
+      --bubble:#23262e; --shadow:none;
+    }
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--paper); color:var(--ink); font:15px/1.55 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; }
+  a { color:var(--accent); }
+  .wrap { max-width:1120px; margin:0 auto; padding:28px 18px 56px; }
+
+  header.top { display:flex; justify-content:space-between; align-items:flex-start; gap:16px; flex-wrap:wrap; margin-bottom:22px; }
+  header.top h1 { margin:0; font-size:26px; letter-spacing:-.01em; }
+  header.top p { margin:6px 0 0; color:var(--soft); max-width:640px; }
+  .tag { display:inline-block; font-size:12px; font-weight:600; padding:4px 10px; border-radius:999px; background:var(--amber-bg); color:var(--amber); white-space:nowrap; }
+
+  .grid { display:grid; grid-template-columns:minmax(0,1fr) 320px; gap:20px; align-items:start; }
+  @media (max-width: 900px) { .grid { grid-template-columns:1fr; } }
+
+  .panel { background:var(--panel); border:1px solid var(--rule); border-radius:14px; box-shadow:var(--shadow); }
+  .panel > h2 { margin:0; padding:14px 18px; font-size:13px; text-transform:uppercase; letter-spacing:.06em; color:var(--soft); border-bottom:1px solid var(--rule); }
+  .pad { padding:16px 18px; }
+
+  .controls { display:flex; flex-wrap:wrap; gap:8px; align-items:center; padding:14px 18px; border-bottom:1px solid var(--rule); }
+  .controls input, .controls button { font:inherit; font-size:14px; padding:7px 12px; border-radius:9px; border:1px solid var(--rule); background:var(--paper); color:var(--ink); }
+  .controls button { cursor:pointer; }
+  .controls button:hover { border-color:var(--accent); }
+  .controls button.primary { background:var(--accent); color:var(--accent-ink); border-color:var(--accent); }
+  .controls button:disabled { opacity:.45; cursor:default; }
+  .controls .note { color:var(--soft); font-size:13px; margin-left:auto; }
+
+  .stats { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px; padding:16px 18px 4px; }
+  @media (max-width: 560px) { .stats { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+  .stat { border:1px solid var(--rule); border-radius:10px; padding:10px 12px; }
+  .stat .k { font-size:12px; color:var(--soft); }
+  .stat .v { font-size:20px; font-weight:650; font-variant-numeric:tabular-nums; }
+  .stat.red .v { color:var(--red); } .stat.amber .v { color:var(--amber); } .stat.green .v { color:var(--green); }
+
+  .chat { padding:14px 18px 18px; }
+  .msg { display:grid; grid-template-columns:40px minmax(0,1fr); gap:12px; margin-top:10px; }
+  .avatar { width:40px; height:40px; border-radius:50%; background:var(--accent); display:grid; place-items:center; font-size:20px; }
+  .who { font-weight:650; } .who .bot { font-size:10px; font-weight:700; background:var(--accent); color:var(--accent-ink); padding:1px 5px; border-radius:4px; margin-left:6px; vertical-align:2px; }
+  .who time { color:var(--soft); font-weight:400; font-size:12px; margin-left:8px; }
+  .bubble { margin-top:4px; background:var(--bubble); border-radius:4px 12px 12px 12px; padding:12px 14px; white-space:pre-wrap; overflow-wrap:anywhere; font-size:14px; line-height:1.6; }
+  .len { font-size:11px; color:var(--soft); margin-top:4px; }
+  @media (max-width: 560px) {
+    .msg { grid-template-columns:1fr; }
+    .avatar { display:none; }
+    .chat, .post { padding-left:12px; padding-right:12px; }
+    .bubble { font-size:13.5px; }
+  }
+
+  .key table { width:100%; border-collapse:collapse; font-size:13px; }
+  .key th { text-align:left; font-weight:650; padding:10px 0 4px; }
+  .key td { padding:3px 0; vertical-align:top; }
+  .key td.r { text-align:right; color:var(--soft); white-space:nowrap; padding-left:8px; font-variant-numeric:tabular-nums; }
+  .dot { display:inline-block; width:9px; height:9px; border-radius:50%; margin-right:7px; vertical-align:0; }
+  .dot.good{background:var(--green)} .dot.watch{background:var(--amber)} .dot.act{background:var(--red)} .dot.missing{background:var(--soft)}
+  .verdicts { margin:0; padding:0; list-style:none; font-size:13px; }
+  .verdicts li { padding:4px 0; }
+
+  .feed { margin-top:20px; }
+  .post { border-top:1px solid var(--rule); padding:14px 18px; }
+  .post:first-of-type { border-top:none; }
+  .post summary { cursor:pointer; display:flex; gap:10px; align-items:center; flex-wrap:wrap; list-style:none; }
+  .post summary::-webkit-details-marker { display:none; }
+  .post summary::before { content:'▸'; color:var(--soft); }
+  .post[open] summary::before { content:'▾'; }
+  .chip { font-size:11px; font-weight:700; padding:2px 8px; border-radius:999px; text-transform:uppercase; letter-spacing:.04em; }
+  .chip.sent{background:var(--green-bg);color:var(--green)} .chip.failed{background:var(--red-bg);color:var(--red)} .chip.dry-run{background:var(--amber-bg);color:var(--amber)}
+  .post .when { color:var(--soft); font-size:13px; }
+  .post .err { margin-top:8px; color:var(--red); font-size:13px; }
+  .empty { padding:18px; color:var(--soft); }
+
+  footer { margin-top:28px; color:var(--soft); font-size:13px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div>
+      <h1>🔭 SIS & Auction Alert</h1>
+      <p>Each morning this bot posts one message showing, for every Search campaign, how yesterday's spend paced against budget and how much visibility was lost to rank or to budget. Problems come first, each with a hint on what to check.</p>
+    </div>
+    <span class="tag">Demo · dummy data</span>
+  </header>
+
+  <div class="grid">
+    <section class="panel" aria-labelledby="replay-h">
+      <h2 id="replay-h">Replay any day</h2>
+      <div class="controls">
+        <input type="date" id="day" aria-label="Day to replay">
+        <button id="prev" aria-label="Previous day">◀</button>
+        <button id="next" aria-label="Next day">▶</button>
+        <button id="latest" class="primary">Latest day</button>
+        <span class="note" id="note">Loading data…</span>
+      </div>
+      <div class="stats" id="stats"></div>
+      <div class="chat" id="chat"></div>
+    </section>
+
+    <aside class="panel key" aria-labelledby="key-h">
+      <h2 id="key-h">How to read it</h2>
+      <div class="pad">
+        <ul class="verdicts" id="verdicts"></ul>
+        <table id="legend"></table>
+      </div>
+    </aside>
+  </div>
+
+  <section class="panel feed" aria-labelledby="feed-h">
+    <h2 id="feed-h">Recent daily posts</h2>
+    <div id="feed"><div class="empty">Loading…</div></div>
+  </section>
+
+  <footer>
+    All campaigns, numbers and names are made up. The bot runs every morning on GitHub Actions and posts to a demo Discord channel. Built with Claude by a performance marketer.
+  </footer>
+</div>
+
+<script src="src/settings.js"></script>
+<script src="src/bot.js"></script>
+<script src="src/demo.js"></script>
+<script>
+(function () {
+  const S = window.SIS_SETTINGS, B = window.SISBot;
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const md = (s) => esc(s).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
+  let index;
+
+  // Data is bundled inside the standalone file, or fetched when hosted.
+  const getText = (file) => window.SIS_DATA ? Promise.resolve(window.SIS_DATA[file])
+    : fetch('data/' + file).then((r) => { if (!r.ok) throw new Error(file); return r.text(); });
+  const getFeed = () => window.SIS_FEED ? Promise.resolve(window.SIS_FEED)
+    : fetch('feed/feed.json', { cache: 'no-store' }).then((r) => (r.ok ? r.json() : { posts: [] })).catch(() => ({ posts: [] }));
+
+  function bubble(text, timeLabel) {
+    return `<div class="msg"><div class="avatar" aria-hidden="true">${S.titleEmoji}</div><div>
+      <div class="who">${esc(S.title)}<span class="bot">BOT</span>${timeLabel ? `<time>${esc(timeLabel)}</time>` : ''}</div>
+      <div class="bubble">${md(text)}</div><div class="len">${text.length} / ${S.maxMessageLength} characters</div></div></div>`;
+  }
+
+  function renderDay() {
+    const date = $('day').value;
+    const day = B.buildDay(index, date);
+    const parts = B.splitMessage(B.renderBlocks(day, { markdown: true, relative: 'replay' }));
+    const n = (k) => day.campaigns.filter((c) => c.verdict === k).length;
+    const t = day.totals;
+    const used = t.pace.ratio === null ? '--' : Math.round(t.pace.ratio * 100) + '%';
+    $('stats').innerHTML = day.campaigns.length === 0 ? '' : [
+      ['Spent vs budget', `${used}`, ''],
+      [`${S.verdicts.losing.emoji} Losing`, n('losing'), 'red'],
+      [`${S.verdicts.holding.emoji} Holding`, n('holding'), 'amber'],
+      [`${S.verdicts.winning.emoji} Winning`, n('winning'), 'green'],
+    ].map(([k, v, cls]) => `<div class="stat ${cls}"><div class="k">${k}</div><div class="v">${v}</div></div>`).join('');
+    $('chat').innerHTML = parts.map((p) => bubble(p, 'replay')).join('');
+    $('note').textContent = `${day.campaigns.length} Search campaigns · ${parts.length} message${parts.length > 1 ? 's' : ''}`;
+    $('prev').disabled = date <= index.firstDate;
+    $('next').disabled = date >= index.lastDate;
+    const url = new URL(location.href); url.searchParams.set('date', date); history.replaceState(null, '', url);
+  }
+
+  function renderLegend() {
+    const V = S.verdicts;
+    $('verdicts').innerHTML = [
+      `${V.winning.emoji} <b>${V.winning.name}</b>: no red, at most one yellow`,
+      `${V.holding.emoji} <b>${V.holding.name}</b>: two or more yellows`,
+      `${V.losing.emoji} <b>${V.losing.name}</b>: any red`,
+    ].map((l) => `<li>${l}</li>`).join('');
+    const p = S.pace, L = p.labels;
+    const rows = (title, items) => `<tr><th colspan="2">${title}</th></tr>` +
+      items.map(([lvl, label, rule]) => `<tr><td><span class="dot ${lvl}"></span>${esc(label)}</td><td class="r">${esc(rule)}</td></tr>`).join('');
+    const hb = (cfg) => [['good', cfg.labels.good, `≥ ${cfg.good}%`], ['watch', cfg.labels.watch, `${cfg.act}–${cfg.good}%`], ['act', cfg.labels.act, `< ${cfg.act}%`], ['missing', cfg.labels.missing, 'no data']];
+    const lb = (cfg) => [['good', cfg.labels.good, `< ${cfg.good}%`], ['watch', cfg.labels.watch, `${cfg.good}–${cfg.act}%`], ['act', cfg.labels.act, `> ${cfg.act}%`], ['missing', cfg.labels.missing, 'no data']];
+    $('legend').innerHTML =
+      rows('Budget pace (spend ÷ budget)', [
+        ['good', L.onPace, `within ±${p.onPaceBand}%`],
+        ['watch', `${L.hot} / ${L.cold}`, `${p.onPaceBand}–${p.watchBand}% over / under`],
+        ['act', `${L.overheating} / ${L.stalled}`, `> ${p.watchBand}% over / under`],
+        ['missing', L.missing, 'no budget'],
+      ]) +
+      rows('Search top impression share', hb(S.topIs)) +
+      rows('Share lost to rank', lb(S.lostRank)) +
+      rows('Share lost to budget', lb(S.lostBudget)) +
+      `<tr><td colspan="2" style="padding-top:12px;color:var(--soft)">${esc(S.arrows.legend)}. Shown when the move is ${S.arrows.minMovePoints}+ points.</td></tr>`;
+  }
+
+  function renderFeed(feed) {
+    const posts = (feed && feed.posts) || [];
+    if (posts.length === 0) {
+      $('feed').innerHTML = '<div class="empty">No daily posts yet. The first one appears after the next morning run.</div>';
+      return;
+    }
+    const label = { sent: 'Posted', failed: 'Post failed', 'dry-run': 'Dry run' };
+    $('feed').innerHTML = posts.map((p, i) => {
+      const when = new Date(p.postedAt).toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short', timeZone: 'Asia/Kolkata' });
+      const status = label[p.status] ? p.status : 'failed';
+      return `<details class="post"${i === 0 ? ' open' : ''}><summary>
+        <span class="chip ${status}">${label[status]}</span><b>${esc(B.formatDate(p.dataDate))}</b>
+        <span class="when">run ${esc(when)} IST</span></summary>
+        ${p.error ? `<div class="err">⚠️ ${esc(p.error)}</div>` : ''}
+        ${(p.parts || []).map((t) => bubble(t, when)).join('')}</details>`;
+    }).join('');
+  }
+
+  function shift(n) {
+    const d = B.addDays($('day').value, n);
+    if (d >= index.firstDate && d <= index.lastDate) { $('day').value = d; renderDay(); }
+  }
+
+  async function start() {
+    renderLegend();
+    const [isText, budgetText, dimText] = await Promise.all(
+      ['campaign_is_daily.csv', 'budgets_daily.csv', 'dim_campaigns.csv'].map(getText));
+    index = B.indexData({ isRows: B.parseCsv(isText), budgetRows: B.parseCsv(budgetText), campaignRows: B.parseCsv(dimText) });
+    const input = $('day');
+    input.min = index.firstDate; input.max = index.lastDate;
+    const asked = new URLSearchParams(location.search).get('date');
+    input.value = asked && asked >= index.firstDate && asked <= index.lastDate ? asked : index.lastDate;
+    input.addEventListener('change', () => { if (input.value) renderDay(); });
+    $('prev').addEventListener('click', () => shift(-1));
+    $('next').addEventListener('click', () => shift(1));
+    $('latest').addEventListener('click', () => { input.value = index.lastDate; renderDay(); });
+    renderDay();
+    renderFeed(await getFeed());
+  }
+  start().catch((e) => { $('note').textContent = 'Could not load the demo data (' + e.message + ').'; });
+})();
+</script>
+</body>
+</html>
