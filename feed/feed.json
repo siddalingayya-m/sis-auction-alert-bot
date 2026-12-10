@@ -1,6 +1,14 @@
 {
-  "updated": "2026-12-09T05:00:04.247Z",
+  "updated": "2026-12-10T05:16:48.581Z",
   "posts": [
+    {
+      "postedAt": "2026-12-10T05:16:48.581Z",
+      "dataDate": "2025-12-09",
+      "status": "sent",
+      "parts": [
+        "🔭 **SIS & Auction Alert** · Tue 9 Dec 2025 (demo replay)\nAccount: Budget ₹53,000 · Spent ₹49,619 (94% · On Pace)\n🚨 2 losing · ⚔️ 2 holding · 🥇 2 winning\n\n🚨 **LOSING THE AUCTION**\nGoogle_Generic_P2_C06 · ₹7,111 of ₹8,300 · Running Cold · CTR 5.0%\n   Top IS 31% ▲7 In the Race · Rank lost 51% ▲5 Outranked · Budget lost 3% ▼9 Fully Funded\n   👉 Rank is the problem: check bids, ad relevance and landing page.\nGoogle_Competitor_C09 · ₹6,531 of ₹7,000 · On Pace · CTR 3.3%\n   Top IS 9% Buried · Rank lost 81% ▲10 Outranked · Budget lost 1% ▼12 Fully Funded\n   👉 Rank is the problem: check bids, ad relevance and landing page.\n\n⚔️ **HOLDING GROUND**\nGoogle_Generic_P1_C05 · ₹12,230 of ₹12,100 · On Pace · CTR 5.4%\n   Top IS 26% ▲8 In the Race · Rank lost 50% ▼14 Rank Slipping · Budget lost 12% ▲5 Budget Squeeze\n   👉 Losing on rank and budget: fix bids and relevance first, then add budget.\nGoogle_Generic_P1_C11 · ₹9,403 of ₹9,300 · On Pace · CTR 6.5%\n   Top IS 25% In the Race · Rank lost 37% ▼7 Rank Slipping · Budget lost 18% ▲8 Budget Squeeze\n   👉 Losing on rank and budget: fix bids and relevance first, then add budget.\n\n🥇 **WINNING THE AUCTION**\nGoogle_Brand_P1_C01 · ₹9,254 · Top Spot · Rank Solid · Fully Funded\nGoogle_Brand_P2_C02 · ₹5,090 · Top Spot · Rank Solid · Fully Funded · Running Cold\n\n▲▼ = change in points vs the 7-day average"
+      ]
+    },
     {
       "postedAt": "2026-12-09T05:00:04.247Z",
       "dataDate": "2025-12-08",
