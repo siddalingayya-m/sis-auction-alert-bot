@@ -1,6 +1,14 @@
 {
-  "updated": "2026-12-30T11:04:36.939Z",
+  "updated": "2026-12-31T11:25:14.506Z",
   "posts": [
+    {
+      "postedAt": "2026-12-31T11:25:14.506Z",
+      "dataDate": "2025-12-30",
+      "status": "sent",
+      "parts": [
+        "🔭 **SIS & Auction Alert** · Tue 30 Dec 2025 (demo replay)\nAccount: Budget ₹58,200 · Spent ₹61,540 (106% · On Pace)\n🚨 3 losing · ⚔️ 1 holding · 🥇 2 winning\n\n🚨 **LOSING THE AUCTION**\nGoogle_Generic_P1_C05 · ₹17,186 of ₹15,700 · On Pace · CTR 5.7%\n   Top IS 12% ▼6 Buried · Rank lost 68% ▲11 Outranked · Budget lost 7% ▼5 Fully Funded\n   👉 Rank is the problem: check bids, ad relevance and landing page.\nGoogle_Generic_P2_C06 · ₹9,241 of ₹9,900 · On Pace · CTR 5.1%\n   Top IS 28% In the Race · Rank lost 54% ▲9 Outranked · Budget lost -- No Signal\n   👉 Rank is the problem: check bids, ad relevance and landing page.\nGoogle_Competitor_C09 · ₹7,714 of ₹7,000 · Running Hot · CTR 3.3%\n   Top IS 10% Buried · Rank lost 70% Outranked · Budget lost 8% Fully Funded\n   👉 Rank is the problem: check bids, ad relevance and landing page.\n\n⚔️ **HOLDING GROUND**\nGoogle_Generic_P1_C11 · ₹10,130 of ₹9,300 · On Pace · CTR 7.0%\n   Top IS 30% In the Race · Rank lost 42% ▼6 Rank Slipping · Budget lost -- No Signal\n   👉 Rank is the problem: check bids, ad relevance and landing page.\n\n🥇 **WINNING THE AUCTION**\nGoogle_Brand_P1_C01 · ₹10,012 · Top Spot · Rank Solid · Budget Squeeze\nGoogle_Brand_P2_C02 · ₹7,257 · Top Spot · Rank Solid · Fully Funded · Running Hot\n\n▲▼ = change in points vs the 7-day average"
+      ]
+    },
     {
       "postedAt": "2026-12-30T11:04:36.939Z",
       "dataDate": "2025-12-29",
@@ -231,14 +239,6 @@
       "status": "sent",
       "parts": [
         "🔭 **SIS & Auction Alert** · Mon 1 Dec 2025 (demo replay)\nAccount: Budget ₹53,000 · Spent ₹52,220 (99% · On Pace)\n🚨 4 losing · ⚔️ 0 holding · 🥇 2 winning\n\n🚨 **LOSING THE AUCTION**\nGoogle_Generic_P1_C05 · ₹11,339 of ₹12,100 · On Pace · CTR 5.9%\n   Top IS 17% Buried · Rank lost 66% ▲9 Outranked · Budget lost 6% ▼7 Fully Funded\n   👉 Rank is the problem: check bids, ad relevance and landing page.\nGoogle_Generic_P1_C11 · ₹10,037 of ₹9,300 · On Pace · CTR 6.3%\n   Top IS 21% In the Race · Rank lost 52% Outranked · Budget lost 8% ▼6 Fully Funded\n   👉 Rank is the problem: check bids, ad relevance and landing page.\nGoogle_Generic_P2_C06 · ₹7,499 of ₹8,300 · On Pace · CTR 4.8%\n   Top IS 27% ▲11 In the Race · Rank lost 57% Outranked · Budget lost 2% ▼10 Fully Funded\n   👉 Rank is the problem: check bids, ad relevance and landing page.\nGoogle_Competitor_C09 · ₹7,271 of ₹7,000 · On Pace · CTR 3.6%\n   Top IS 12% ▲5 Buried · Rank lost 72% Outranked · Budget lost 7% Fully Funded\n   👉 Rank is the problem: check bids, ad relevance and landing page.\n\n🥇 **WINNING THE AUCTION**\nGoogle_Brand_P1_C01 · ₹10,513 · Top Spot · Rank Solid · Budget Squeeze\nGoogle_Brand_P2_C02 · ₹5,561 · Top Spot · Rank Solid · Fully Funded · Running Cold\n\n▲▼ = change in points vs the 7-day average"
-      ]
-    },
-    {
-      "postedAt": "2026-12-01T05:39:11.946Z",
-      "dataDate": "2025-11-30",
-      "status": "sent",
-      "parts": [
-        "🔭 **SIS & Auction Alert** · Sun 30 Nov 2025 (demo replay)\nAccount: Budget ₹69,100 · Spent ₹76,572 (111% · Running Hot)\n🚨 4 losing · ⚔️ 1 holding · 🥇 1 winning\n\n🚨 **LOSING THE AUCTION**\nGoogle_Generic_P1_C05 · ₹20,437 of ₹18,100 · Running Hot · CTR 6.1%\n   Top IS 15% Buried · Rank lost 56% Outranked · Budget lost 18% ▲6 Budget Squeeze\n   👉 Rank is the problem: check bids, ad relevance and landing page.\nGoogle_Generic_P2_C06 · ₹11,846 of ₹9,900 · Running Hot · CTR 4.7%\n   Top IS 15% Buried · Rank lost 51% ▼8 Outranked · Budget lost 18% ▲6 Budget Squeeze\n   👉 Rank is the problem: check bids, ad relevance and landing page.\nGoogle_Generic_P1_C11 · ₹11,690 of ₹10,400 · Running Hot · CTR 5.9%\n   Top IS 19% Buried · Rank lost 43% ▼6 Rank Slipping · Budget lost 16% Budget Squeeze\n   👉 Rank is the problem: check bids, ad relevance and landing page.\nGoogle_Competitor_C09 · ₹9,451 of ₹8,400 · Running Hot · CTR 3.2%\n   Top IS 6% Buried · Rank lost 77% Outranked · Budget lost 7% Fully Funded\n   👉 Rank is the problem: check bids, ad relevance and landing page.\n\n⚔️ **HOLDING GROUND**\nGoogle_Brand_P1_C01 · ₹14,045 of ₹12,200 · Running Hot · CTR 12.8%\n   Top IS 64% Top Spot · Rank lost 8% ▼6 Rank Solid · Budget lost 11% Budget Squeeze\n   👉 Budget is the limit: raise the budget or move money from weaker campaigns.\n\n🥇 **WINNING THE AUCTION**\nGoogle_Brand_P2_C02 · ₹9,103 · Top Spot · Rank Solid · Fully Funded\n\n▲▼ = change in points vs the 7-day average"
       ]
     }
   ]
